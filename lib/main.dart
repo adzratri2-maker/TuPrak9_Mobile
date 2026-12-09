@@ -1,8 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-
-import 'firebase_options.dart'; // dibuat otomatis oleh `flutterfire configure`
+import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +18,6 @@ class MyApp extends StatelessWidget {
       title: 'Login & Register Firebase',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
-      // Kalau sudah login -> HomePage, kalau belum -> LoginPage
       home: StreamBuilder<User?>(
         stream: FirebaseAuth.instance.userChanges(),
         builder: (context, snapshot) {
@@ -35,7 +33,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// ================= ATURAN VALIDASI =================
 class Validators {
   static String? nama(String? v) {
     final value = v?.trim() ?? '';
@@ -84,9 +81,6 @@ class Validators {
   }
 }
 
-// ================= LAYANAN FIREBASE AUTH =================
-// Setiap fungsi mengembalikan null kalau berhasil,
-// atau teks kesalahan (bahasa Indonesia) kalau gagal.
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
@@ -160,7 +154,6 @@ void tampilkanPesan(BuildContext context, String pesan, {bool error = false}) {
     );
 }
 
-// ================= HALAMAN LOGIN =================
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -198,7 +191,6 @@ class _LoginPageState extends State<LoginPage> {
     if (error != null) {
       tampilkanPesan(context, error, error: true);
     }
-    // Kalau berhasil, StreamBuilder di MyApp otomatis pindah ke HomePage
   }
 
   @override
@@ -273,7 +265,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-// ================= HALAMAN REGISTER =================
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
 
@@ -318,8 +309,6 @@ class _RegisterPageState extends State<RegisterPage> {
       tampilkanPesan(context, error, error: true);
       return;
     }
-    // Setelah daftar, Firebase otomatis login. Tutup halaman Register
-    // supaya StreamBuilder di MyApp menampilkan HomePage.
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
@@ -417,7 +406,6 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 }
 
-// ================= HALAMAN SETELAH LOGIN =================
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
